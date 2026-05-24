@@ -4,8 +4,11 @@ import { FeeTable } from "@/components/FeeTable";
 import { RiskPanel } from "@/components/RiskPanel";
 import { SiteHeader } from "@/components/SiteHeader";
 import { TrustBadge } from "@/components/TrustBadge";
+import { getRentalStore } from "@/db/store";
 import { listingTypeLabels, publisherTypeLabels } from "@/domain/labels";
-import { listings } from "@/domain/fixtures";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 interface ListingDetailPageProps {
   params: Promise<{ id: string }>;
@@ -13,9 +16,9 @@ interface ListingDetailPageProps {
 
 export default async function ListingDetailPage({ params }: ListingDetailPageProps) {
   const { id } = await params;
-  const listing = listings.find((item) => item.id === id);
+  const listing = getRentalStore().getListingById(id);
 
-  if (!listing) {
+  if (!listing || listing.listingStatus !== "published" || listing.authorizationStatus !== "granted") {
     notFound();
   }
 

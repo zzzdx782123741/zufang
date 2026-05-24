@@ -1,10 +1,15 @@
 import { ListingCard } from "@/components/ListingCard";
 import { SiteHeader } from "@/components/SiteHeader";
-import { listings } from "@/domain/fixtures";
+import { getRentalStore } from "@/db/store";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 const filters = ["区域", "预算", "类型", "租期", "验真", "入住日期"];
 
 export default function ListingsPage() {
+  const listings = getRentalStore().getListings();
+
   return (
     <main className="page">
       <SiteHeader />
@@ -24,6 +29,7 @@ export default function ListingsPage() {
         {listings.map((listing) => (
           <ListingCard key={listing.id} listing={listing} />
         ))}
+        {listings.length === 0 ? <p className="muted">暂无已授权上架房源，运营正在审核新提交内容。</p> : null}
       </section>
     </main>
   );

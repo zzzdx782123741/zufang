@@ -1,7 +1,14 @@
 import { AdminLayout } from "@/components/AdminLayout";
-import { overviewMetrics, reportItems } from "@/domain/admin-fixtures";
+import { getRentalStore } from "@/db/store";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 export default function AdminPage() {
+  const store = getRentalStore();
+  const overviewMetrics = store.getOverviewMetrics();
+  const logs = store.getAuditLogs({ limit: 4 });
+
   return (
     <AdminLayout title="运营概览">
       <section className="metricGrid">
@@ -15,9 +22,12 @@ export default function AdminPage() {
       <section className="adminPanel">
         <h3>Hermes 待处理提醒</h3>
         <ul>
-          {reportItems.map((item) => (
-            <li key={item}>{item}</li>
+          {logs.map((log) => (
+            <li key={log.id}>
+              {log.targetType} / {log.action}：{log.reason}
+            </li>
           ))}
+          {logs.length === 0 ? <li>暂无操作日志。</li> : null}
         </ul>
       </section>
     </AdminLayout>

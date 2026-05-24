@@ -1,13 +1,18 @@
 import { AdminLayout } from "@/components/AdminLayout";
 import { AdminTable } from "@/components/AdminTable";
-import { listings } from "@/domain/fixtures";
-import { listingTypeLabels, publisherTypeLabels } from "@/domain/labels";
+import { getRentalStore } from "@/db/store";
+import { authorizationStatusLabels, listingStatusLabels, listingTypeLabels, publisherTypeLabels } from "@/domain/labels";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 export default function AdminListingsPage() {
+  const listings = getRentalStore().getListings({ includeHidden: true });
+
   return (
     <AdminLayout title="房源台账">
       <AdminTable
-        columns={["ID", "类型", "发布主体", "区域", "月租", "验真", "状态", "更新时间"]}
+        columns={["ID", "类型", "发布主体", "区域", "月租", "验真", "授权", "状态", "更新时间"]}
         rows={listings.map((listing) => [
           listing.id,
           listingTypeLabels[listing.listingType],
@@ -15,7 +20,8 @@ export default function AdminListingsPage() {
           listing.district,
           `${listing.monthlyRent}`,
           listing.verificationLevel,
-          listing.listingStatus,
+          authorizationStatusLabels[listing.authorizationStatus],
+          listingStatusLabels[listing.listingStatus],
           listing.lastStatusCheckedAt
         ])}
       />

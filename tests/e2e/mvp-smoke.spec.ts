@@ -17,5 +17,55 @@ test("运营后台关键页面可用", async ({ page }) => {
   await expect(page.getByText("运营概览")).toBeVisible();
   await page.getByRole("link", { name: "审核" }).click();
   await expect(page).toHaveURL(/\/admin\/reviews/);
-  await expect(page.getByText("材料状态")).toBeVisible();
+  await expect(page.getByRole("columnheader", { name: "授权状态" })).toBeVisible();
+});
+
+test("房源提交后进入后台待审核台账", async ({ page }, testInfo) => {
+  const title = `E2E 过渡月租 ${testInfo.project.name} ${Date.now()}`;
+
+  await page.goto("/submit/monthly-transition");
+  await page.getByLabel("B 端主体名称").fill("E2E 测试租赁企业");
+  await page.getByLabel("联系人").fill("测试运营");
+  await page.getByLabel("联系方式").fill(`13${Date.now().toString().slice(-9)}`);
+  await page.getByLabel("房源标题").fill(title);
+  await page.getByLabel("区域").fill("朝阳");
+  await page.getByLabel("位置范围").fill("望京测试位置");
+  await page.getByLabel("月租").fill("6200");
+  await page.getByLabel("押金").fill("6200");
+  await page.getByLabel("最短租期（不少于 30 天）").fill("30");
+  await page.getByLabel("可入住日期").fill("2026-06-01");
+  await page.getByLabel("付款方式").fill("押一付一");
+  await page.getByLabel("服务费/中介费").fill("成交后向供给方收取服务费");
+  await page.getByLabel("水电网费").fill("商水商电");
+  await page.getByLabel("允许平台公开展示已授权信息，确认不发布日租或旅游住宿。").check();
+  await page.getByRole("button", { name: "提交审核" }).click();
+
+  await expect(page).toHaveURL(/\/submit\/success/);
+  await expect(page.getByText("已进入待审核队列")).toBeVisible();
+  await page.getByRole("link", { name: "查看后台记录" }).click();
+  await expect(page.getByText(title)).toBeVisible();
+  await expect(page.locator("form").filter({ hasText: title }).getByRole("combobox").first()).toHaveValue("pending_review");
+});
+
+test("求租意向提交后进入后台线索台账", async ({ page }, testInfo) => {
+  const name = `E2E 求租者 ${testInfo.project.name} ${Date.now()}`;
+
+  await page.goto("/tenant-intent");
+  await page.getByLabel("称呼").fill(name);
+  await page.getByRole("textbox", { name: "联系方式" }).fill(`15${Date.now().toString().slice(-9)}`);
+  await page.getByLabel("预算范围").fill("3500-4000");
+  await page.getByLabel("期望区域").fill("昌平");
+  await page.getByLabel("期望入住日期").fill("2026-06-03");
+  await page.getByLabel("期望租期").fill("3 个月");
+  await page.getByLabel("看房时间偏好").fill("周末");
+  await page.getByLabel("同意平台根据本次需求联系我，不公开我的联系方式。").check();
+  await Promise.all([
+    page.waitForURL(/\/submit\/success/),
+    page.locator("form").evaluate((form) => (form as HTMLFormElement).requestSubmit())
+  ]);
+
+  await expect(page.getByText("运营会先确认房源状态")).toBeVisible();
+  await page.getByRole("link", { name: "查看后台记录" }).click();
+  await expect(page.getByText(name)).toBeVisible();
+  await expect(page.locator("form").filter({ hasText: name }).getByRole("combobox").first()).toHaveValue("new");
 });

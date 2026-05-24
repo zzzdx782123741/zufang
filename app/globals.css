@@ -69,7 +69,7 @@ textarea {
 .section,
 .listingGrid,
 .grid3,
-.filterBar,
+.filterPanel,
 .detailShell,
 .formShell {
   margin: 0 auto;
@@ -115,7 +115,7 @@ textarea {
 
 .primaryButton,
 .secondaryButton,
-.filterBar button {
+.filterPanel button {
   border-radius: 8px;
   border: 1px solid var(--line);
   cursor: pointer;
@@ -132,7 +132,7 @@ textarea {
 }
 
 .secondaryButton,
-.filterBar button {
+.filterPanel button {
   background: var(--surface);
   color: var(--text);
 }
@@ -232,8 +232,45 @@ textarea {
   color: var(--warning);
 }
 
-.filterBar {
+.filterPanel {
   padding-bottom: 20px;
+}
+
+.filterForm {
+  align-items: end;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  margin-bottom: 12px;
+  padding: 14px;
+}
+
+.filterForm label {
+  display: grid;
+  gap: 6px;
+}
+
+.filterForm span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.filterForm input,
+.filterForm select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+.filterActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .detailShell {
@@ -298,6 +335,31 @@ textarea {
   padding: 18px;
 }
 
+.formDetails {
+  margin: 18px 0;
+}
+
+.formDetails summary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  list-style-position: inside;
+  padding: 14px 16px;
+}
+
+.formDetails[open] summary {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.formDetails fieldset {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin-top: 0;
+}
+
 .formShell legend {
   font-weight: 700;
   padding: 0 8px;
@@ -337,7 +399,8 @@ textarea {
 
   .grid3,
   .listingGrid,
-  .detailShell {
+  .detailShell,
+  .filterForm {
     grid-template-columns: 1fr;
   }
 

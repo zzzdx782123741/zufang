@@ -10,30 +10,33 @@ export default function SubletSubmitPage() {
         <h1>个人转租提交</h1>
         <form action={submitSubletListingAction}>
           <fieldset>
-            <legend>基础信息</legend>
-            <TextInput label="房源标题" name="title" placeholder="例如：回龙观合租主卧个人转租" required />
+            <legend>快速提交</legend>
             <TextInput label="联系人" name="contactName" required />
             <TextInput label="联系方式" name="contactMethod" required />
             <TextInput label="区域" name="district" placeholder="昌平" required />
             <TextInput label="位置范围" name="locationHint" placeholder="回龙观地铁站步行约 12 分钟" required />
-            <TextInput label="房间类型" name="roomType" placeholder="主卧/次卧/整租一居" />
             <NumberInput label="月租" name="monthlyRent" required />
             <NumberInput label="押金" name="depositAmount" required />
-            <TextInput label="付款方式" name="paymentSchedule" placeholder="押一付一" required />
             <TextInput label="可入住日期" name="availableFrom" placeholder="2026-06-01" required />
-            <NumberInput label="最短租期（天）" name="minimumLeaseDays" defaultValue={90} required />
           </fieldset>
-          <fieldset>
-            <legend>费用与风险</legend>
-            <TextInput label="服务费/中介费" name="serviceFee" placeholder="平台不收求租者服务费" required />
-            <TextInput label="水电网费" name="utilityFeeRule" placeholder="民水民电，按账单均摊" required />
-            <TextInput label="管理费" name="managementFee" placeholder="无固定管理费" />
-            <TextInput label="其他费用" name="otherFees" placeholder="宽带费按月均摊" />
-            <label>
-              <span>风险说明</span>
-              <textarea name="riskNotes" placeholder="例如：合租场景需确认室友同意；续租价格需再次确认" />
-            </label>
-          </fieldset>
+          <details className="formDetails">
+            <summary>补充信息</summary>
+            <fieldset>
+              <legend>费用与风险</legend>
+              <TextInput label="房源标题" name="title" placeholder="例如：回龙观合租主卧个人转租" />
+              <TextInput label="房间类型" name="roomType" placeholder="主卧/次卧/整租一居" />
+              <TextInput label="付款方式" name="paymentSchedule" placeholder="押一付一" />
+              <NumberInput label="最短租期（天）" name="minimumLeaseDays" defaultValue={90} />
+              <TextInput label="服务费/中介费" name="serviceFee" placeholder="平台不收求租者服务费" />
+              <TextInput label="水电网费" name="utilityFeeRule" placeholder="民水民电，按账单均摊" />
+              <TextInput label="管理费" name="managementFee" placeholder="无固定管理费" />
+              <TextInput label="其他费用" name="otherFees" placeholder="宽带费按月均摊" />
+              <label>
+                <span>风险说明</span>
+                <textarea name="riskNotes" placeholder="例如：合租场景需确认室友同意；续租价格需再次确认" />
+              </label>
+            </fieldset>
+          </details>
           <fieldset>
             <legend>授权确认</legend>
             <label className="checkLine">

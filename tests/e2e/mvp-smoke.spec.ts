@@ -5,11 +5,36 @@ test("公开站点关键路径可用", async ({ page }) => {
   await expect(page.getByRole("link", { name: "我要找房" })).toBeVisible();
   await page.getByRole("link", { name: "我要找房" }).click();
   await expect(page).toHaveURL(/\/listings/);
-  await expect(page.getByRole("button", { name: "验真" })).toBeVisible();
+  await expect(page.getByLabel("最低验真")).toBeVisible();
   await expect(page.getByText("验真 L2")).toBeVisible();
   await page.getByRole("link", { name: /查看详情/ }).first().click();
   await expect(page.getByText("费用清单")).toBeVisible();
   await expect(page.getByRole("link", { name: /提交意向/ })).toBeVisible();
+});
+
+test("找房页筛选可以改变结果并清空", async ({ page }) => {
+  await page.goto("/listings");
+  await page.getByLabel("区域").selectOption("大兴");
+  await page.getByLabel("预算上限").fill("3000");
+  await page.getByLabel("房源类型").selectOption("village_apartment");
+  await page.getByRole("button", { name: "筛选" }).click();
+
+  await expect(page).toHaveURL(/district=%E5%A4%A7%E5%85%B4/);
+  await expect(page.getByText("亦庄区域公寓独卫开间")).toBeVisible();
+  await expect(page.getByText("回龙观合租主卧个人转租")).not.toBeVisible();
+
+  await page.getByRole("link", { name: "清空筛选" }).click();
+  await expect(page).toHaveURL(/\/listings$/);
+  await expect(page.getByText("回龙观合租主卧个人转租")).toBeVisible();
+});
+
+test("发布表单默认折叠补充信息以缩短首屏", async ({ page }) => {
+  await page.goto("/submit/sublet");
+
+  await expect(page.locator("details.formDetails").first()).not.toHaveAttribute("open", "");
+  await expect(page.getByText("补充信息")).toBeVisible();
+  await expect(page.getByLabel("联系人")).toBeVisible();
+  await expect(page.getByLabel("房源标题")).not.toBeVisible();
 });
 
 test("运营后台关键页面可用", async ({ page }) => {
@@ -27,6 +52,7 @@ test("房源提交后进入后台待审核台账", async ({ page }, testInfo) =>
   await page.getByLabel("B 端主体名称").fill("E2E 测试租赁企业");
   await page.getByLabel("联系人").fill("测试运营");
   await page.getByLabel("联系方式").fill(`13${Date.now().toString().slice(-9)}`);
+  await page.getByText("补充信息").click();
   await page.getByLabel("房源标题").fill(title);
   await page.getByLabel("区域").fill("朝阳");
   await page.getByLabel("位置范围").fill("望京测试位置");
@@ -35,8 +61,6 @@ test("房源提交后进入后台待审核台账", async ({ page }, testInfo) =>
   await page.getByLabel("最短租期（不少于 30 天）").fill("30");
   await page.getByLabel("可入住日期").fill("2026-06-01");
   await page.getByLabel("付款方式").fill("押一付一");
-  await page.getByLabel("服务费/中介费").fill("成交后向供给方收取服务费");
-  await page.getByLabel("水电网费").fill("商水商电");
   await page.getByLabel("允许平台公开展示已授权信息，确认不发布日租或旅游住宿。").check();
   await page.getByRole("button", { name: "提交审核" }).click();
 

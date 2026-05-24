@@ -343,3 +343,126 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+.adminShell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.adminNav {
+  background: #17312d;
+  color: #fff;
+  padding: 24px;
+}
+
+.adminNav h1 {
+  font-size: 20px;
+  margin: 0 0 24px;
+}
+
+.adminNav nav {
+  display: grid;
+  gap: 8px;
+}
+
+.adminNav a {
+  border-radius: 8px;
+  color: #dbe7e4;
+  padding: 10px 12px;
+}
+
+.adminNav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.adminContent {
+  min-width: 0;
+  padding: 28px;
+}
+
+.adminHeader h2 {
+  margin: 0 0 20px;
+}
+
+.metricGrid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.metricCard,
+.adminPanel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.metricCard span {
+  color: var(--muted);
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.metricCard strong {
+  font-size: 28px;
+}
+
+.tableWrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 900px;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+td {
+  font-size: 14px;
+}
+
+.adminContent .buttonRow {
+  margin-top: 16px;
+}
+
+.adminContent button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 9px 12px;
+}
+
+@media (max-width: 900px) {
+  .adminShell {
+    grid-template-columns: 1fr;
+  }
+
+  .adminNav {
+    position: static;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

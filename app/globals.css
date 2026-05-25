@@ -142,6 +142,14 @@ textarea {
   font-weight: 700;
 }
 
+.backLink {
+  color: var(--primary-strong);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
 .trustStrip {
   background: var(--surface);
   border-bottom: 1px solid var(--line);
@@ -371,13 +379,42 @@ textarea {
   margin: 12px 0;
 }
 
+.formGrid {
+  display: grid;
+  gap: 14px 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.formGrid label {
+  margin: 0;
+  min-width: 0;
+}
+
+.fieldWide {
+  grid-column: span 2;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
 .formShell input,
 .formShell select,
 .formShell textarea {
   border: 1px solid var(--line);
   border-radius: 8px;
   min-height: 40px;
+  min-width: 0;
   padding: 8px 10px;
+  width: 100%;
+}
+
+.formShell input[type="checkbox"] {
+  flex: 0 0 auto;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  width: 18px;
 }
 
 .formShell textarea {
@@ -388,7 +425,19 @@ textarea {
 .checkLine {
   align-items: center;
   display: flex !important;
+  gap: 10px;
   grid-template-columns: none !important;
+  justify-content: flex-start;
+}
+
+@media (max-width: 900px) {
+  .formGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fieldWide {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 760px) {
@@ -400,8 +449,14 @@ textarea {
   .grid3,
   .listingGrid,
   .detailShell,
-  .filterForm {
+  .filterForm,
+  .formGrid {
     grid-template-columns: 1fr;
+  }
+
+  .fieldWide,
+  .fieldFull {
+    grid-column: 1 / -1;
   }
 
   .actionPanel {

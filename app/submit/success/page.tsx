@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { SiteHeader } from "@/components/SiteHeader";
 
 interface SubmitSuccessPageProps {
@@ -13,6 +14,7 @@ export default async function SubmitSuccessPage({ searchParams }: SubmitSuccessP
     <main className="page">
       <SiteHeader />
       <section className="pageHeader">
+        <BackLink href="/">返回首页</BackLink>
         <p className="eyebrow">{isLead ? "线索已提交" : "房源已提交"}</p>
         <h1>{isLead ? "运营会先确认房源状态" : "已进入待审核队列"}</h1>
         <p>

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ActionPanel } from "@/components/ActionPanel";
+import { BackLink } from "@/components/BackLink";
 import { FeeTable } from "@/components/FeeTable";
 import { RiskPanel } from "@/components/RiskPanel";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -27,6 +28,7 @@ export default async function ListingDetailPage({ params }: ListingDetailPagePro
       <SiteHeader />
       <section className="detailShell">
         <article className="detailMain">
+          <BackLink href="/listings">返回找房</BackLink>
           <p className="eyebrow">
             {listingTypeLabels[listing.listingType]} · {publisherTypeLabels[listing.publisherType]}
           </p>

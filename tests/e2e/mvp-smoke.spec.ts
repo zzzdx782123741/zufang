@@ -37,6 +37,55 @@ test("发布表单默认折叠补充信息以缩短首屏", async ({ page }) => 
   await expect(page.getByLabel("房源标题")).not.toBeVisible();
 });
 
+test("发布表单在桌面并排、移动端单列且不横向溢出", async ({ page }, testInfo) => {
+  await page.goto("/submit/sublet");
+
+  const contactBox = await page.getByLabel("联系人").boundingBox();
+  const phoneBox = await page.getByRole("textbox", { name: "联系方式" }).boundingBox();
+
+  expect(contactBox).not.toBeNull();
+  expect(phoneBox).not.toBeNull();
+
+  if (testInfo.project.name === "desktop") {
+    expect(Math.abs((contactBox?.y ?? 0) - (phoneBox?.y ?? 0))).toBeLessThan(12);
+    expect(phoneBox?.x ?? 0).toBeGreaterThan((contactBox?.x ?? 0) + 40);
+  } else {
+    expect(phoneBox?.y ?? 0).toBeGreaterThan((contactBox?.y ?? 0) + (contactBox?.height ?? 0));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+});
+
+test("公开页面提供稳定返回入口", async ({ page }) => {
+  await page.goto("/listings");
+  await expect(page.getByRole("link", { name: "返回首页" })).toHaveAttribute("href", "/");
+
+  await page.goto("/submit");
+  await expect(page.getByRole("link", { name: "返回首页" })).toHaveAttribute("href", "/");
+
+  await page.goto("/tenant-intent");
+  await expect(page.getByRole("link", { name: "返回首页" })).toHaveAttribute("href", "/");
+
+  await page.goto("/authorization");
+  await expect(page.getByRole("link", { name: "返回首页" })).toHaveAttribute("href", "/");
+
+  await page.goto("/submit/sublet");
+  await expect(page.getByRole("link", { name: "返回发布类型" })).toHaveAttribute("href", "/submit");
+
+  await page.goto("/submit/monthly-transition");
+  await expect(page.getByRole("link", { name: "返回发布类型" })).toHaveAttribute("href", "/submit");
+
+  await page.goto("/submit/village-apartment");
+  await expect(page.getByRole("link", { name: "返回发布类型" })).toHaveAttribute("href", "/submit");
+
+  await page.goto("/listings");
+  await page.getByRole("link", { name: /查看详情/ }).first().click();
+  await expect(page.getByRole("link", { name: "返回找房" })).toHaveAttribute("href", "/listings");
+
+  await page.goto("/submit/success?type=lead&id=test");
+  await expect(page.getByRole("link", { name: "返回首页" })).toHaveAttribute("href", "/");
+});
+
 test("运营后台关键页面可用", async ({ page }) => {
   await page.goto("/admin");
   await expect(page.getByText("运营概览")).toBeVisible();

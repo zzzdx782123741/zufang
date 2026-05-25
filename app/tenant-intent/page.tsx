@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getRentalStore } from "@/db/store";
 import { submitTenantLeadAction } from "@/server/actions";
@@ -17,6 +18,7 @@ export default async function TenantIntentPage({ searchParams }: TenantIntentPag
     <main className="page">
       <SiteHeader />
       <section className="formShell">
+        <BackLink href="/">返回首页</BackLink>
         <p className="eyebrow">求租意向</p>
         <h1>提交求租需求</h1>
         <p>运营会先确认房源状态，再联系你安排下一步。</p>

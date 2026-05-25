@@ -1,3 +1,4 @@
+import { BackLink } from "@/components/BackLink";
 import { SiteHeader } from "@/components/SiteHeader";
 
 export default function AuthorizationPage() {
@@ -5,6 +6,7 @@ export default function AuthorizationPage() {
     <main className="page">
       <SiteHeader />
       <section className="pageHeader">
+        <BackLink href="/">返回首页</BackLink>
         <p className="eyebrow">授权说明</p>
         <h1>平台如何使用房源信息</h1>
         <p>平台只公开展示发布方授权的信息。联系方式、合同材料和证照原件默认不公开。</p>

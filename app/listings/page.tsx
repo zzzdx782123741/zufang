@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { ListingCard } from "@/components/ListingCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getRentalStore } from "@/db/store";
@@ -33,6 +34,7 @@ export default async function ListingsPage({ searchParams }: ListingsPageProps) 
     <main className="page">
       <SiteHeader />
       <section className="pageHeader">
+        <BackLink href="/">返回首页</BackLink>
         <p className="eyebrow">公开房源</p>
         <h1>找房</h1>
         <p>只展示已授权公开的房源信息。运营会先确认状态，再安排下一步。</p>

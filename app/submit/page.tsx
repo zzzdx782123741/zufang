@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BackLink } from "@/components/BackLink";
 import { SiteHeader } from "@/components/SiteHeader";
 import { submitRoutes } from "@/domain/navigation";
 
@@ -13,6 +14,7 @@ export default function SubmitPage() {
     <main className="page">
       <SiteHeader />
       <section className="pageHeader">
+        <BackLink href="/">返回首页</BackLink>
         <p className="eyebrow">发布前分流</p>
         <h1>请选择你的房源类型</h1>
         <p>不同房源需要不同材料。先选类型，再进入对应表单。</p>
